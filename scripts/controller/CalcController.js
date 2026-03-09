@@ -7,6 +7,7 @@ class CalcController{
          this._timeEl = document.querySelector("#hora");
 
          this._locale = 'pt-BR'
+         this.initButtonEvents();
          //this._displayCalc = '0';//This referencia atributos e metódos
          //this._currentDate; // _ define atributo privado
          this.initialize();
@@ -32,6 +33,29 @@ class CalcController{
             clearInterval(interval);
 
          }, 10000);*/ //Caso queira parar um interval depois de um tempo
+     }
+
+     addEventListenerAll(element, events, fn){
+
+        events.split(' ').forEach(event => {
+          element.addEventListener(event, fn, false);
+        })
+
+     }
+
+     initButtonEvents(){
+
+       let buttons = document.querySelectorAll("#buttons > g, #parts > g");//Traz todos os elementos que casam com o conceito
+       
+       buttons.forEach((btn, index) =>{
+         this.addEventListenerAll(btn, 'click drag', e =>{
+             console.log(btn.className.baseVal.replace("btn-", ""));
+         });
+         this.addEventListenerAll(btn, "mouseover mouseup mousedown", e =>{
+            btn.style.cursor = "pointer"
+         })
+       })//Clickar em qualquer um dos botões
+
      }
 
      setDisplayDateTime(){
